@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4 text-primary">Your Order History</h2>
+  
+  {% if orders %}
+  <div class="list-group">
+    {% for order in orders %}
+    <a href="#" class="list-group-item list-group-item-action mb-3 shadow-sm rounded">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1">Order #{{ order.id }}</h5>
+        <small>{{ order.date|date:"F j, Y, g:i a" }}</small>
+      </div>
+      <p class="mb-1">Total Amount: ${{ order.total_amount|floatformat:2 }}</p>
+      <small>Status: <span class="badge bg-info text-dark">{{ order.status }}</span></small>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-info" role="alert">
+    You have no past orders. <a href="{% url 'products' %}">Start shopping</a>.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
